@@ -1,0 +1,82 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function hasOnlyExpectedFields(data) {
+      return data.keys().hasAll([
+          'schoolName',
+          'contactName',
+          'designation',
+          'email',
+          'phone',
+          'city',
+          'studentCount',
+          'message',
+          'demoDate',
+          'source',
+          'status',
+          'privacyConsent',
+          'privacyConsentAt',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'schoolName',
+          'contactName',
+          'designation',
+          'email',
+          'phone',
+          'city',
+          'studentCount',
+          'message',
+          'demoDate',
+          'source',
+          'status',
+          'privacyConsent',
+          'privacyConsentAt',
+          'createdAt'
+        ]);
+    }
+
+    function validEnquiry(data) {
+      return hasOnlyExpectedFields(data)
+        && data.schoolName is string
+        && data.schoolName.size() >= 2
+        && data.schoolName.size() <= 160
+        && data.contactName is string
+        && data.contactName.size() >= 2
+        && data.contactName.size() <= 160
+        && data.designation is string
+        && data.designation.size() <= 120
+        && data.email is string
+        && data.email.size() <= 200
+        && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && data.phone is string
+        && data.phone.size() >= 7
+        && data.phone.size() <= 30
+        && data.city is string
+        && data.city.size() >= 2
+        && data.city.size() <= 120
+        && (data.studentCount == null || (data.studentCount is int && data.studentCount >= 1 && data.studentCount <= 1000000))
+        && data.message is string
+        && data.message.size() <= 2000
+        && data.demoDate is string
+        && data.demoDate.size() <= 10
+        && data.source == 'maharshi-website'
+        && data.status == 'new'
+        && data.privacyConsent == true
+        && data.privacyConsentAt == request.time
+        && data.createdAt == request.time;
+    }
+
+    match /school_enquiries/{enquiryId} {
+      // Public visitors may submit a validated enquiry, but cannot read or alter enquiries.
+      allow create: if validEnquiry(request.resource.data);
+      allow get, list, read, update, delete: if false;
+    }
+
+    // Everything else is private unless a separate rule is deliberately added.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
