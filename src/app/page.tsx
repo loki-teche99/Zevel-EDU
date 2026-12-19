@@ -8,9 +8,9 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { Reveal } from "@/components/motion";
 
 export const metadata = {
-  title: "MAHARSHI — School Management, Connected",
+  title: "Zevel-EDU — School Management, Connected",
   description:
-    "Bring academics, school operations, communication and fee management together with MAHARSHI, a modern school management platform.",
+    "Bring academics, school operations, communication and fee management together with Zevel-EDU, a modern school management platform.",
   alternates: { canonical: "/" },
 };
 
@@ -78,7 +78,7 @@ const GETTING_STARTED = [
   { icon: "message" as const, title: "Talk with our team", body: "Share how your school works and what you want to improve." },
   { icon: "layers" as const, title: "Plan your setup", body: "Review the right modules, workflows and information for your school." },
   { icon: "users" as const, title: "Prepare your team", body: "Introduce the platform to the people who will use it every day." },
-  { icon: "rocket" as const, title: "Move forward", body: "Agree the rollout plan and next steps with the MAHARSHI team." },
+  { icon: "rocket" as const, title: "Move forward", body: "Agree the rollout plan and next steps with the Zevel-EDU team." },
 ];
 
 function ButtonLink({ href, children, variant = "primary" }: { href: string; children: ReactNode; variant?: "primary" | "outline" | "white" }) {
@@ -96,7 +96,7 @@ function DashboardPreview() {
       <div className="laptop-shell">
         <div className="laptop-screen">
           <aside className="dash-sidebar">
-            <div className="dash-brand"><span className="dash-brand-mark"><Icon name="book" size={17} /></span><span>MAHARSHI</span></div>
+            <div className="dash-brand"><span className="dash-brand-mark"><Icon name="book" size={17} /></span><span>Zevel-EDU</span></div>
             <div className="dash-nav-item is-current"><Icon name="chart" size={14} /> Dashboard</div>
             <div className="dash-nav-item"><Icon name="users" size={14} /> Students</div>
             <div className="dash-nav-item"><Icon name="graduation" size={14} /> Academics</div>
@@ -131,7 +131,7 @@ function DashboardPreview() {
       </div>
       <div className="phone-shell">
         <div className="phone-notch" />
-        <div className="phone-brand"><Icon name="book" size={16} /> MAHARSHI</div>
+        <div className="phone-brand"><Icon name="book" size={16} /> Zevel-EDU</div>
         <div className="phone-greeting">Hello, Ananya <span>✦</span></div>
         <div className="phone-class">Grade 8 · Section A</div>
         <div className="phone-grid">
@@ -273,7 +273,7 @@ export default function HomePage() {
       </section>
 
       <section className="home-faq section-pad">
-        <div className="site-container faq-layout"><div><span className="eyebrow-blue">Questions</span><h2>Good questions deserve clear answers.</h2><p>Learn more about MAHARSHI, how schools can get started and what to expect from a product walkthrough.</p><Link href="/faq" className="text-link">Visit the FAQ <Icon name="arrow" size={16}/></Link></div><Faq items={FAQS.slice(0, 4)} /></div>
+        <div className="site-container faq-layout"><div><span className="eyebrow-blue">Questions</span><h2>Good questions deserve clear answers.</h2><p>Learn more about Zevel-EDU, how schools can get started and what to expect from a product walkthrough.</p><Link href="/faq" className="text-link">Visit the FAQ <Icon name="arrow" size={16}/></Link></div><Faq items={FAQS.slice(0, 4)} /></div>
       </section>
     </>
   );
