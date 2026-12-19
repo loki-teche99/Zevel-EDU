@@ -14,7 +14,7 @@ const IMAGE_REVEAL_DIRECTIONS = [
 export const metadata = {
   title: "Platform — every module, with its current status",
   description:
-    "Academic management, school operations, learning and communication, financial management and reporting: the full MAHARSHI feature set, honestly labelled available, in rollout or planned.",
+    "Academic management, school operations, learning and communication, financial management and reporting: the full Zevel-EDU feature set, honestly labelled available, in rollout or planned.",
   alternates: { canonical: "/platform" },
 };
 
@@ -29,7 +29,7 @@ export default function PlatformPage() {
             <br className="hidden md:block" /> Nothing entered twice.
           </>
         }
-        intro="MAHARSHI is organised the way a school is organised — academic structure, daily operations, learning and communication, money, and the reporting that sits on top of all four. Below is every capability in its module, each carrying its real status."
+        intro="Zevel-EDU is organised the way a school is organised — academic structure, daily operations, learning and communication, money, and the reporting that sits on top of all four. Below is every capability in its module, each carrying its real status."
         meta="01 Academic · 02 Operations · 03 Learning · 04 Finance · 05 Reporting"
       />
 
@@ -131,7 +131,7 @@ export default function PlatformPage() {
             </h2>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-slate">
               Bring your class structure and your fee heads. We will show you exactly how they sit in
-              MAHARSHI, and where the platform is still being built out.
+              Zevel-EDU, and where the platform is still being built out.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
