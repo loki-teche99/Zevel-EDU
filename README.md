@@ -1,5 +1,7 @@
 # MAHARSHI Business Website
 
+#try it here :- https://zevel-edu.netlify.app/
+
 The public-facing business website for the MAHARSHI school-management platform. Built with Next.js App Router, React, TypeScript, Tailwind CSS 4 and Framer Motion. School demo enquiries are stored in Firebase Cloud Firestore.
 
 The bundled school imagery is AI-generated illustrative artwork. It does not depict an actual customer school or real students.
